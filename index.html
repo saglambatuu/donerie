@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Dönerie | Premium Et Döner Catering</title>
+    <meta name="description" content="Düğün, kurumsal etkinlik ve özel davetleriniz için premium et döner catering hizmeti.">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-center:   #590f0f;
+            --bg-mid:      #470b0b;
+            --bg-deep:     #2e0606;
+            --bg-deepest:  #1c0404;
+            --gold:        #c9a24e;
+            --gold-bright: #e0c179;
+            --gold-muted:  #8a6a3a;
+            --gold-dim:    rgba(201,162,78,0.28);
+            --cream:       #f3ead9;
+            --cream-dim:   #d8c3a0;
+            --surface:        rgba(46, 16, 16, 0.46);
+            --surface-strong: rgba(56, 20, 20, 0.72);
+            --surface-border: rgba(201,162,78,0.24);
+            --radius-sm: 4px;
+            --radius-md: 10px;
+            --radius-lg: 20px;
+            --font-display: 'Cormorant Garamond', 'Georgia', serif;
+            --font-body: 'Inter', sans-serif;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --container: 1220px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background: radial-gradient(circle at 50% 0%, var(--bg-center) 0%, var(--bg-mid) 32%, var(--bg-deep) 68%, var(--bg-deepest) 100%) fixed;
+            color: var(--cream);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection { background: var(--gold); color: var(--bg-deepest); }
+        a, button { font-family: inherit; }
+        :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+        img, svg { display: block; max-width: 100%; }
+
+        .container {
+            max-width: var(--container);
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: var(--gold);
+            font-family: var(--font-body);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 1.1rem;
+        }
+        .eyebrow::before {
+            content: '';
+            width: 30px; height: 1px;
+            background: var(--gold-muted);
+        }
+
+        .reveal { transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+        .js .reveal { opacity: 0; transform: translateY(36px); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        .stagger > * { transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+        .js .stagger > * { opacity: 0; transform: translateY(28px); }
+        .stagger.visible > * { opacity: 1; transform: translateY(0); }
+        .stagger.visible > *:nth-child(1) { transition-delay: 0.05s; }
+        .stagger.visible > *:nth-child(2) { transition-delay: 0.13s; }
+        .stagger.visible > *:nth-child(3) { transition-delay: 0.21s; }
+        .stagger.visible > *:nth-child(4) { transition-delay: 0.29s; }
+        .stagger.visible > *:nth-child(5) { transition-delay: 0.37s; }
+
+        /* ===== BRAND ICON ===== */
+        .nav-logo-icon { perspective: 260px; }
+        .doner-rotor {
+            transform-origin: 100px 121px;
+            transform-box: view-box;
+            transform-style: preserve-3d;
+            animation: doner-spin var(--spin-duration, 7s) linear infinite;
+            will-change: transform;
+        }
+        @keyframes doner-spin {
+            from { transform: rotateY(0deg); }
+            to   { transform: rotateY(360deg); }
+        }
+        @media (prefers-reduced-motion: reduce) { .doner-rotor { animation: none; } }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(20, 5, 5, 0.65);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--surface-border);
+            transition: background 0.4s var(--ease), box-shadow 0.4s var(--ease);
+        }
+        .navbar.scrolled {
+            background: rgba(16, 4, 4, 0.92);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+        }
+        .navbar-inner {
+            max-width: var(--container);
+            width: 100%;
+            margin: 0 auto;
+            padding: 1.05rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: 0.7rem;
+            text-decoration: none; color: inherit;
+        }
+        .nav-logo-icon { width: 40px; height: 40px; color: var(--gold); flex-shrink: 0; }
+        .nav-logo-icon .doner-rotor { --spin-duration: 7s; }
+        .nav-logo-text {
+            font-family: var(--font-display);
+            font-size: 1.7rem; font-weight: 700;
+            color: var(--cream); letter-spacing: 2px; line-height: 1;
+        }
+        .nav-logo-sub {
+            display: block; font-family: var(--font-body);
+            font-size: 0.56rem; font-weight: 600;
+            letter-spacing: 3.5px; color: var(--gold); margin-top: 3px;
+        }
+        .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+        .nav-links a {
+            color: var(--cream-dim); text-decoration: none;
+            font-weight: 500; font-size: 0.95rem; letter-spacing: 0.3px;
+            transition: color 0.3s var(--ease);
+            position: relative; padding-bottom: 4px;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -2px; left: 0;
+            width: 0; height: 1px; background: var(--gold);
+            transition: width 0.35s var(--ease);
+        }
+        .nav-links a:hover, .nav-links a:focus-visible { color: var(--cream); }
+        .nav-links a:hover::after, .nav-links a:focus-visible::after { width: 100%; }
+        .nav-actions { display: flex; align-items: center; gap: 1.2rem; }
+        .nav-toggle {
+            display: none; width: 40px; height: 40px;
+            border: none; background: transparent;
+            color: var(--gold); cursor: pointer;
+            align-items: center; justify-content: center;
+        }
+        .nav-toggle svg { width: 24px; height: 24px; }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            gap: 0.6rem; font-weight: 600; font-size: 0.86rem;
+            letter-spacing: 1.6px; text-transform: uppercase;
+            text-decoration: none; border-radius: var(--radius-md);
+            border: 1px solid transparent; padding: 0.85rem 1.9rem;
+            cursor: pointer;
+            transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.35s var(--ease), border-color 0.35s var(--ease), color 0.35s var(--ease);
+        }
+        .btn--outline {
+            border-color: var(--gold);
+            background: rgba(201,162,78,0.08);
+            color: var(--gold);
+        }
+        .btn--outline:hover, .btn--outline:focus-visible {
+            background: rgba(201,162,78,0.16);
+            box-shadow: 0 6px 24px rgba(201,162,78,0.18);
+            transform: translateY(-2px);
+        }
+        .btn--solid {
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+            color: var(--bg-deepest);
+            box-shadow: 0 10px 28px rgba(201,162,78,0.28);
+        }
+        .btn--solid:hover, .btn--solid:focus-visible {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 36px rgba(201,162,78,0.42);
+        }
+        .btn--full { width: 100%; }
+        .btn--loading { pointer-events: none; opacity: 0.75; }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 10rem 4rem 6rem 0;
+            padding-left: calc((100vw - var(--container)) / 2 + 2rem);
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(
+                to right,
+                rgba(20, 4, 4, 0.97) 0%,
+                rgba(20, 4, 4, 0.92) 70%,
+                transparent 100%
+            );
+        }
+
+        .hero-right {
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 55%;
+            display: block;
+            will-change: transform;
+            transition: transform 0.1s linear;
+        }
+        .hero-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 45%;
+            display: block;
+            filter: saturate(1.12) contrast(1.06) brightness(0.92) sepia(0.08);
+        }
+        .hero-right::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                linear-gradient(to right, rgba(20,4,4,0.60) 0%, transparent 45%),
+                linear-gradient(to top, rgba(20,4,4,0.50) 0%, transparent 40%),
+                radial-gradient(ellipse at 60% 50%, transparent 40%, rgba(28,6,6,0.35) 100%);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-video { display: none; }
+            .hero-right {
+                background: url('https://cdn.abacus.ai/images/ad57052c-990d-4473-8114-66dbe0870fc5.png') center 55% / cover no-repeat;
+            }
+        }
+        .hero-right::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: radial-gradient(ellipse at 65% 55%, rgba(201,100,20,0.18) 0%, transparent 65%);
+            mix-blend-mode: screen;
+            pointer-events: none;
+        }
+
+        .hero-divider {
+            position: absolute;
+            top: 15%;
+            bottom: 15%;
+            left: 50%;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, var(--gold) 30%, var(--gold) 70%, transparent);
+            opacity: 0.45;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .hero-copy { max-width: 600px; }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: 5rem;
+            font-weight: 700;
+            color: var(--cream);
+            line-height: 1.08;
+            margin-bottom: 1.6rem;
+            letter-spacing: 0.2px;
+        }
+        .hero h1 em {
+            font-style: italic;
+            color: var(--gold);
+            text-shadow: 0 0 40px rgba(201,162,78,0.35);
+        }
+
+        .hero .slogan {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--cream-dim);
+            margin-bottom: 2.6rem;
+            max-width: 440px;
+            line-height: 1.55;
+            border-left: 2px solid var(--gold-muted);
+            padding-left: 1.2rem;
+        }
+
+        .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+        .hero-stats {
+            display: flex; gap: 2.6rem;
+            margin-top: 3.4rem;
+            padding-top: 2.2rem;
+            border-top: 1px solid var(--surface-border);
+        }
+        .hero-stat-num {
+            font-family: var(--font-display);
+            font-size: 2.1rem; font-weight: 700;
+            color: var(--gold); line-height: 1;
+        }
+        .hero-stat-label {
+            font-size: 0.72rem; letter-spacing: 1.5px;
+            text-transform: uppercase; color: var(--cream-dim); margin-top: 0.5rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2.5rem;
+            left: calc((100vw - var(--container)) / 2 + 2rem);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--gold);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            z-index: 5;
+            opacity: 0.7;
+            animation: scroll-fade 2.4s ease-in-out infinite;
+        }
+        .scroll-indicator svg {
+            width: 16px; height: 16px;
+            animation: scroll-bounce 2.4s ease-in-out infinite;
+        }
+        @keyframes scroll-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(6px); }
+        }
+        @keyframes scroll-fade {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.85; }
+        }
+
+        /* ===== SECTIONS ===== */
+        section { padding: 7rem 0; position: relative; }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 2.9rem; font-weight: 700;
+            color: var(--cream); margin-bottom: 3.2rem;
+        }
+
+        /* ===== HAKKIMIZDA ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .about-image-wrap {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            aspect-ratio: 4/5;
+        }
+        .about-image-wrap img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            object-position: center 40%;
+            filter: saturate(1.1) contrast(1.05);
+            transition: transform 0.7s var(--ease);
+        }
+        .about-image-wrap:hover img { transform: scale(1.04); }
+        .about-image-wrap::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(20,4,4,0.6) 0%, transparent 50%);
+            border-radius: var(--radius-lg);
+        }
+        .about-image-wrap::before {
+            content: '';
+            position: absolute; inset: 12px;
+            border: 1px solid rgba(201,162,78,0.35);
+            border-radius: calc(var(--radius-lg) - 4px);
+            z-index: 3; pointer-events: none;
+        }
+        .about-image-badge {
+            position: absolute;
+            bottom: 1.8rem; left: 1.8rem;
+            z-index: 4;
+            background: rgba(16,4,4,0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--surface-border);
+            border-radius: var(--radius-md);
+            padding: 0.9rem 1.3rem;
+        }
+        .about-image-badge .badge-num {
+            font-family: var(--font-display);
+            font-size: 1.9rem; font-weight: 700;
+            color: var(--gold); line-height: 1;
+        }
+        .about-image-badge .badge-label {
+            font-size: 0.7rem; letter-spacing: 1.5px;
+            text-transform: uppercase; color: var(--cream-dim); margin-top: 3px;
+        }
+        .about-text {
+            font-family: var(--font-display);
+            font-size: 1.35rem; line-height: 1.8;
+            font-style: italic; color: var(--cream);
+            margin-bottom: 2rem;
+        }
+        .about-list {
+            list-style: none;
+            display: flex; flex-direction: column; gap: 0.85rem;
+        }
+        .about-list li {
+            display: flex; align-items: flex-start; gap: 0.75rem;
+            font-size: 0.95rem; color: var(--cream-dim);
+        }
+        .about-list li::before {
+            content: '';
+            width: 18px; height: 18px; flex-shrink: 0;
+            margin-top: 2px;
+            background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9a24e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'/></svg>") center/contain no-repeat;
+        }
+
+        /* ===== HİZMETLER ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1.6rem;
+        }
+        .service-card {
+            position: relative;
+            background: var(--surface);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--surface-border);
+            border-radius: var(--radius-md);
+            padding: 2.6rem 1.8rem;
+            text-align: center;
+            transition: transform 0.45s var(--ease), border-color 0.45s var(--ease), background 0.45s var(--ease), box-shadow 0.45s var(--ease);
+            overflow: hidden;
+            cursor: default;
+        }
+        .service-card::before, .service-card::after {
+            content: ''; position: absolute; width: 18px; height: 18px;
+            opacity: 0; transition: opacity 0.4s var(--ease);
+        }
+        .service-card::before { top: 10px; left: 10px; border-top: 1.5px solid var(--gold); border-left: 1.5px solid var(--gold); }
+        .service-card::after  { bottom: 10px; right: 10px; border-bottom: 1.5px solid var(--gold); border-right: 1.5px solid var(--gold); }
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(201,162,78,0.55);
+            background: var(--surface-strong);
+            box-shadow: 0 22px 40px rgba(0,0,0,0.35);
+        }
+        .service-card:hover::before, .service-card:hover::after { opacity: 1; }
+        .service-icon { margin-bottom: 1.4rem; display: flex; justify-content: center; }
+        .service-icon svg {
+            width: 46px; height: 46px; stroke: var(--gold); stroke-width: 1.4; fill: none;
+            transition: transform 0.45s var(--ease), stroke 0.45s var(--ease);
+        }
+        .service-card:hover .service-icon svg { stroke: var(--cream); transform: scale(1.08); }
+        .service-card h3 {
+            font-family: var(--font-display); font-size: 1.5rem;
+            font-weight: 700; color: var(--cream); margin-bottom: 0.5rem;
+        }
+        .service-card p { color: var(--cream-dim); font-size: 0.9rem; }
+
+        /* ===== MENÜ ===== */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.4rem;
+            align-items: start;
+        }
+        .menu-visual {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            aspect-ratio: 3/4;
+        }
+        .menu-visual img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            object-position: center 60%;
+            filter: saturate(1.15) contrast(1.08);
+            transition: transform 0.7s var(--ease);
+        }
+        .menu-visual:hover img { transform: scale(1.04); }
+        .menu-visual::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(20,4,4,0.7) 0%, transparent 55%);
+        }
+        .menu-visual-caption {
+            position: absolute; bottom: 1.8rem; left: 1.8rem; right: 1.8rem;
+            z-index: 2;
+            font-family: var(--font-display);
+            font-size: 1.4rem; font-style: italic;
+            color: var(--cream); line-height: 1.4;
+        }
+        .menu-info {
+            display: flex; flex-direction: column; gap: 1.4rem;
+        }
+
+        /* Showcase kartları */
+        .menu-showcase {
+            background: var(--surface);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: var(--radius-lg);
+            padding: 2.4rem;
+            border: 1px solid var(--surface-border);
+            position: relative;
+        }
+        .menu-showcase::before {
+            content: ''; position: absolute; top: -1px; left: -1px;
+            width: 24px; height: 24px;
+            border-top: 2px solid var(--gold); border-left: 2px solid var(--gold);
+            border-top-left-radius: var(--radius-lg);
+        }
+        .menu-showcase::after {
+            content: ''; position: absolute; bottom: -1px; right: -1px;
+            width: 24px; height: 24px;
+            border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold);
+            border-bottom-right-radius: var(--radius-lg);
+        }
+
+        .menu-showcase-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: var(--gold-muted);
+            margin-bottom: 0.7rem;
+        }
+
+        .menu-showcase-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--cream);
+            line-height: 1.25;
+            margin-bottom: 1.2rem;
+        }
+
+        .menu-showcase p {
+            font-size: 1rem;
+            line-height: 1.85;
+            margin-bottom: 0.85rem;
+            color: var(--cream-dim);
+        }
+        .menu-showcase p:last-child { margin-bottom: 0; }
+        .highlight { color: var(--gold); font-weight: 600; }
+
+        /* ===== SAHADAN GALERİ ===== */
+        .gallery-scroll-wrap {
+            position: relative;
+        }
+        .gallery-track {
+            display: flex;
+            gap: 1.2rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 1rem;
+            cursor: grab;
+            user-select: none;
+        }
+        .gallery-track:active { cursor: grabbing; }
+        .gallery-track::-webkit-scrollbar { height: 3px; }
+        .gallery-track::-webkit-scrollbar-track { background: rgba(201,162,78,0.08); border-radius: 2px; }
+        .gallery-track::-webkit-scrollbar-thumb { background: var(--gold-muted); border-radius: 2px; }
+
+        .gallery-card {
+            flex: 0 0 320px;
+            scroll-snap-align: start;
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--surface-border);
+            background: #0d0202;
+            aspect-ratio: 9/16;
+            transition: border-color 0.35s var(--ease), transform 0.35s var(--ease);
+        }
+        @media (max-width: 520px) {
+            .gallery-card { flex: 0 0 260px; }
+        }
+        .gallery-card:hover {
+            border-color: rgba(201,162,78,0.5);
+            transform: translateY(-4px);
+        }
+        .gallery-card video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: saturate(1.1) contrast(1.05) brightness(0.9) sepia(0.06);
+            transition: filter 0.4s ease;
+        }
+        .gallery-card:hover video {
+            filter: saturate(1.2) contrast(1.08) brightness(0.95) sepia(0.04);
+        }
+        /* Vignette + alt gradient */
+        .gallery-card::before {
+            content: '';
+            position: absolute; inset: 0; z-index: 1;
+            background:
+                radial-gradient(ellipse at center, transparent 45%, rgba(15,3,3,0.45) 100%),
+                linear-gradient(to top, rgba(15,3,3,0.82) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        /* Üst grain dokusu */
+        .gallery-card::after {
+            content: '';
+            position: absolute; inset: 0; z-index: 2;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            opacity: 0.35;
+            mix-blend-mode: overlay;
+            pointer-events: none;
+        }
+        .gallery-card-label {
+            position: absolute;
+            bottom: 1.1rem;
+            left: 1.1rem;
+            right: 1.1rem;
+            z-index: 3;
+        }
+        .gallery-card-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(12,2,2,0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(201,162,78,0.28);
+            border-radius: 4px;
+            padding: 0.32rem 0.7rem;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.45rem;
+        }
+        .gallery-card-tag::before {
+            content: '';
+            width: 5px; height: 5px;
+            border-radius: 50%;
+            background: var(--gold);
+            opacity: 0.7;
+        }
+        .gallery-card-title {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--cream);
+            line-height: 1.3;
+            text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+        }
+
+        /* Ok butonları */
+        .gallery-nav {
+            display: flex;
+            gap: 0.7rem;
+            margin-top: 1.6rem;
+            justify-content: flex-end;
+        }
+        .gallery-nav-btn {
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--surface-border);
+            background: var(--surface);
+            color: var(--gold);
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.3s var(--ease);
+            backdrop-filter: blur(12px);
+        }
+        .gallery-nav-btn:hover {
+            background: var(--surface-strong);
+            border-color: rgba(201,162,78,0.5);
+            transform: scale(1.08);
+        }
+        .gallery-nav-btn svg { width: 18px; height: 18px; }
+
+        /* ===== İLETİŞİM ===== */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 2.4rem;
+        }
+        .contact-info {
+            background: var(--surface); backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px); border-radius: var(--radius-lg);
+            padding: 2.6rem; border: 1px solid var(--surface-border);
+            display: flex; flex-direction: column; gap: 1.8rem;
+        }
+        .contact-item { display: flex; align-items: center; gap: 1rem; font-size: 1.05rem; }
+        .contact-icon {
+            width: 42px; height: 42px; border-radius: 50%;
+            border: 1px solid var(--surface-border);
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .contact-icon svg { width: 18px; height: 18px; color: var(--gold); }
+        .contact-note { color: var(--cream-dim); font-size: 0.95rem; margin-top: 0.4rem; line-height: 1.7; }
+        .quote-form {
+            background: var(--surface); backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px); border-radius: var(--radius-lg);
+            padding: 2.6rem; border: 1px solid var(--surface-border);
+        }
+        .quote-form h3 {
+            font-family: var(--font-display); font-size: 1.7rem; font-weight: 700;
+            color: var(--cream); margin-bottom: 0.4rem;
+        }
+        .quote-form-sub { font-size: 0.88rem; color: var(--cream-dim); margin-bottom: 1.8rem; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+        .form-group { margin-bottom: 1.15rem; }
+        label {
+            display: block; font-size: 0.72rem; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 1.4px;
+            color: var(--gold); margin-bottom: 0.5rem;
+        }
+        input, select, textarea {
+            width: 100%;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--surface-border);
+            border-radius: var(--radius-sm);
+            padding: 0.85rem 1.1rem;
+            color: var(--cream); font-family: var(--font-body); font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s var(--ease), background 0.3s var(--ease), box-shadow 0.3s var(--ease);
+        }
+        input::placeholder, textarea::placeholder { color: rgba(243,234,217,0.32); }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--gold);
+            background: rgba(255,255,255,0.07);
+            box-shadow: 0 0 0 3px rgba(201,162,78,0.14);
+        }
+        .form-group.has-error input,
+        .form-group.has-error select { border-color: #c96a4e; box-shadow: 0 0 0 3px rgba(201,106,78,0.14); }
+        .field-error { display: none; font-size: 0.76rem; color: #e2947c; margin-top: 0.4rem; letter-spacing: 0.2px; }
+        .form-group.has-error .field-error { display: block; }
+        select {
+            appearance: none; -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23c9a24e' stroke-width='1.5'><path d='M5 8l5 5 5-5'/></svg>");
+            background-repeat: no-repeat; background-position: right 1rem center; background-size: 14px;
+            padding-right: 2.4rem;
+        }
+        .form-message {
+            margin-top: 1.1rem; padding: 0.9rem 1.1rem;
+            border-radius: var(--radius-sm); border: 1px solid rgba(201,162,78,0.4);
+            background: rgba(201,162,78,0.08); color: var(--gold);
+            display: none; align-items: center; gap: 0.6rem;
+            text-align: left; font-size: 0.92rem;
+        }
+        .form-message.show { display: flex; }
+        .form-message svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+        /* ===== FOOTER ===== */
+        footer {
+            border-top: 1px solid var(--surface-border);
+            margin-top: 2rem; padding: 3.2rem 0 2.6rem;
+        }
+        .footer-inner {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 1.5rem;
+        }
+        .footer-brand { display: flex; align-items: center; gap: 0.6rem; }
+        .footer-brand-text { font-family: var(--font-display); font-size: 1.15rem; color: var(--cream); letter-spacing: 1px; }
+        footer p { color: var(--cream-dim); font-size: 0.85rem; }
+        .footer-links { display: flex; gap: 1.8rem; list-style: none; }
+        .footer-links a { color: var(--cream-dim); text-decoration: none; font-size: 0.85rem; transition: color 0.3s var(--ease); }
+        .footer-links a:hover { color: var(--gold); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1080px) {
+            .hero { grid-template-columns: 1fr; min-height: 100vh; }
+            .hero-left {
+                padding: 9rem 2rem 5rem;
+                padding-left: 2rem;
+                background: none;
+            }
+            .hero-copy { text-shadow: 0 2px 14px rgba(0,0,0,0.55); }
+            .hero-right { position: absolute; inset: 0; z-index: 0; }
+            .hero-right::before {
+                background: linear-gradient(to bottom, rgba(20,4,4,0.55) 0%, rgba(20,4,4,0.30) 55%, rgba(20,4,4,0.50) 100%);
+            }
+            .hero-right::after { display: none; }
+            .hero-video { object-position: center center; filter: saturate(1.18) contrast(1.1) brightness(1.0) sepia(0.05); }
+            .hero-divider { display: none; }
+            .scroll-indicator { left: 2rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-image-wrap { aspect-ratio: 16/9; max-height: 380px; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .menu-visual { aspect-ratio: 16/9; max-height: 340px; }
+            .contact-wrapper { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 860px) {
+            .nav-links, .nav-actions .btn--outline { display: none; }
+            .nav-toggle { display: flex; }
+            .navbar.open .nav-links {
+                display: flex; flex-direction: column;
+                position: absolute; top: 100%; left: 0; right: 0;
+                background: rgba(14, 4, 4, 0.97);
+                backdrop-filter: blur(20px);
+                padding: 1.6rem 2rem 2rem;
+                gap: 1.3rem; border-bottom: 1px solid var(--surface-border);
+            }
+            .navbar.open .nav-actions .btn--outline {
+                display: inline-flex;
+                margin: 0 2rem 1.6rem;
+            }
+            .navbar.open .nav-actions {
+                position: absolute; top: 100%; left: 0; right: 0;
+                flex-direction: column;
+                background: rgba(14, 4, 4, 0.97);
+                padding-top: 12.2rem; margin-top: -12.2rem; z-index: -1;
+            }
+            .hero h1 { font-size: 3.2rem; }
+            .section-title { font-size: 2.3rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .hero-stats {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1rem;
+                text-align: center;
+            }
+            .hero-stat-num { font-size: 1.7rem; }
+            .hero-stat-label { font-size: 0.64rem; letter-spacing: 1px; }
+            .hero .slogan { font-size: 1.1rem; margin-bottom: 2rem; }
+            .scroll-indicator { display: none; }
+        }
+        @media (max-width: 520px) {
+            .hero h1 { font-size: 2.5rem; line-height: 1.12; margin-bottom: 1.2rem; }
+            .container { padding: 0 1.3rem; }
+            .navbar-inner { padding: 0.9rem 1.3rem; }
+            section { padding: 4.5rem 0; }
+            .hero-left { padding: 7.5rem 1.3rem 3.5rem; }
+            .hero-actions { flex-direction: column; }
+            .hero-actions .btn { width: 100%; }
+            .hero-stats { margin-top: 2.4rem; padding-top: 1.6rem; }
+            .eyebrow { font-size: 0.68rem; letter-spacing: 3px; }
+            .nav-logo-text { font-size: 1.45rem; }
+            .menu-showcase, .quote-form, .contact-info { padding: 1.7rem 1.4rem; }
+            .about-image-badge { bottom: 0.8rem; left: 0.8rem; padding: 0.45rem 0.7rem; }
+            .about-image-badge .badge-num { font-size: 1.2rem; }
+            .about-image-badge .badge-label { font-size: 0.55rem; letter-spacing: 1px; }
+            .footer-inner { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SVG Symbols -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="icon-doner" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="100" cy="24" r="4.5" fill="currentColor" stroke="none"/>
+            <line x1="100" y1="29" x2="100" y2="70"/>
+            <g class="doner-rotor">
+                <path d="M100,70 C118,78 130,100 136,130 C140,148 138,162 122,172 L78,172 C62,162 60,148 64,130 C70,100 82,78 100,70 Z"/>
+                <path d="M82,95 Q100,101 118,95" stroke-width="2"/>
+                <path d="M72,120 Q100,128 128,120" stroke-width="2"/>
+                <path d="M66,145 Q100,155 134,145" stroke-width="2"/>
+            </g>
+            <line x1="100" y1="172" x2="100" y2="190"/>
+            <line x1="78" y1="190" x2="122" y2="190"/>
+        </symbol>
+        <symbol id="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 2 6a2 2 0 0 1 2-2z"/>
+        </symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <path d="M3 7l9 6 9-6"/>
+        </symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6L9 17l-5-5"/>
+        </symbol>
+        <symbol id="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </symbol>
+        <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/>
+        </symbol>
+        <symbol id="icon-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>
+        </symbol>
+    </svg>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <a href="#" class="nav-logo" aria-label="Dönerie ana sayfa">
+                <svg class="nav-logo-icon"><use href="#icon-doner"/></svg>
+                <span>
+                    <span class="nav-logo-text">Dönerie</span>
+                    <span class="nav-logo-sub">CATERING</span>
+                </span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hakkimizda">Hakkımızda</a></li>
+                <li><a href="#hizmetler">Hizmetler</a></li>
+                <li><a href="#menu">Menü</a></li>
+                <li><a href="#sahadan">Sahadan</a></li>
+                <li><a href="#iletisim">İletişim</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#teklif" class="btn btn--outline">Teklif Al</a>
+                <button class="nav-toggle" id="navToggle" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="navLinks">
+                    <svg id="navToggleIcon"><use href="#icon-menu"/></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" aria-label="Hero">
+        <div class="hero-left">
+            <div class="hero-copy">
+                <div class="eyebrow">Premium Et Döner Catering</div>
+                <h1>Lezzetin<br><em>Ustalıkla</em><br>Buluştuğu Yer</h1>
+                <p class="slogan">"Lezzetin, emeğin ve ustalığın birleştiği bir yolculuk."</p>
+                <div class="hero-actions">
+                    <a href="#teklif" class="btn btn--solid">Özel Teklif Alın</a>
+                    <a href="#hizmetler" class="btn btn--outline">Hizmetleri Gör</a>
+                </div>
+                <div class="hero-stats">
+                    <div>
+                        <div class="hero-stat-num">25+</div>
+                        <div class="hero-stat-label">Yıllık Tecrübe</div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-num">500+</div>
+                        <div class="hero-stat-label">Tamamlanan Etkinlik</div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-num">%100</div>
+                        <div class="hero-stat-label">Yerinde Pişirim</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <video
+                id="heroVideo"
+                class="hero-video"
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="auto"
+                poster="https://cdn.abacus.ai/images/ad57052c-990d-4473-8114-66dbe0870fc5.png"
+                aria-hidden="true">
+                <source src="https://res.cloudinary.com/nag7yy7o/video/upload/v1783382844/doner-video.mp4.mp4_lvestg.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="hero-divider" aria-hidden="true"></div>
+
+        <div class="scroll-indicator" aria-hidden="true">
+            <svg><use href="#icon-arrow-down"/></svg>
+            Kaydır
+        </div>
+    </section>
+
+    <!-- İÇERİK -->
+    <div class="container">
+
+        <!-- HAKKIMIZDA -->
+        <section id="hakkimizda" class="reveal">
+            <div class="eyebrow">Kimiz</div>
+            <h2 class="section-title">Hakkımızda</h2>
+            <div class="about-grid">
+                <div class="about-image-wrap">
+                    <img src="https://cdn.abacus.ai/images/ad57052c-990d-4473-8114-66dbe0870fc5.png" alt="Döner pişirme sanatı">
+                    <div class="about-image-badge">
+                        <div class="badge-num">25+</div>
+                        <div class="badge-label">Yıllık Tecrübe</div>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <p class="about-text">
+                        Çeyrek asrı aşan tecrübemizle, geleneksel et döner sanatını modernize ederek seçkin davetlerinize taşıyoruz. En kaliteli etleri özel terbiye soslarımızla buluşturuyor, her organizasyonda unutulmaz bir lezzet deneyimi sunuyoruz.
+                    </p>
+                    <ul class="about-list">
+                        <li>Günlük hazırlanan özel terbiyeli et döner</li>
+                        <li>Organizasyon alanında yerinde pişirim ve servis</li>
+                        <li>50 kişiden büyük tüm davetler için uygun</li>
+                        <li>Tecrübeli ustalar ve tam ekip desteği</li>
+                        <li>Düğün, kurumsal, doğum günü ve daha fazlası</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- HİZMETLER -->
+        <section id="hizmetler" class="reveal">
+            <div class="eyebrow">Hizmetlerimiz</div>
+            <h2 class="section-title">Organizasyonlar</h2>
+            <div class="services-grid stagger">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none">
+                            <circle cx="9" cy="7" r="4"/><circle cx="17" cy="7" r="4"/>
+                            <path d="M1 18c0-4.4 3.6-8 8-8h6c4.4 0 8 3.6 8 8"/>
+                        </svg>
+                    </div>
+                    <h3>Düğün</h3>
+                    <p>En mutlu günde lezzet şöleni</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 8v4l3 3"/>
+                        </svg>
+                    </div>
+                    <h3>Doğum Günü</h3>
+                    <p>Özel anlara özel tatlar</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none">
+                            <rect x="3" y="7" width="18" height="14" rx="2"/>
+                            <path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/>
+                        </svg>
+                    </div>
+                    <h3>Kurumsal</h3>
+                    <p>Profesyonel ikram çözümleri</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                    </div>
+                    <h3>Açılış & Bahçe</h3>
+                    <p>Doğanın içinde eşsiz lezzet</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none">
+                            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+                        </svg>
+                    </div>
+                    <h3>Aile Buluşması</h3>
+                    <p>Sıcak sohbetler, nefis döner</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MENÜ -->
+        <section id="menu" class="reveal">
+            <div class="eyebrow">Menü Yaklaşımımız</div>
+            <h2 class="section-title">Sizin İçin, Size Özel</h2>
+            <div class="menu-grid">
+                <div class="menu-visual">
+                    <img src="https://cdn.abacus.ai/images/ad57052c-990d-4473-8114-66dbe0870fc5.png" alt="Kızgın kor önünde döner">
+                    <div class="menu-visual-caption">
+                        "Kor ateşinde, ustanın elinde — her dilim bir ustalık eseri."
+                    </div>
+                </div>
+                <div class="menu-info">
+
+                    <div class="menu-showcase">
+                        <div class="menu-showcase-label">Yaklaşımımız</div>
+                        <div class="menu-showcase-title">Dönerie'de standart bir menü yoktur.</div>
+                        <p>Menü, herkese aynı tabağı sunmaktır. Biz ise her davetin kendine özgü olduğuna inanıyoruz.</p>
+                        <p>Misafir sayısını, organizasyonunuzu ve servis miktarını <span class="highlight">siz belirlersiniz.</span> Etin marinasyonundan ateşe, kesiminden sıcak servisine kadar geri kalan her şey bizim işimiz.</p>
+                    </div>
+
+                    <div class="menu-showcase">
+                        <div class="menu-showcase-label">Ustalık İlkemiz</div>
+                        <div class="menu-showcase-title">O an pişirilir.<br>O an servis edilir.</div>
+                        <p>Dönerie'de her organizasyon yeni bir başlangıçtır. Etiniz, organizasyonunuzdan <span class="highlight">24 saat önce</span> özenle marine edilir; sabır ve ustalıkla olgunlaşır.</p>
+                        <p>Organizasyon günü misafirlerinizin önünde pişirilir, sıcak sıcak servis edilir. Aynı eller, aynı ateş ve 25 yıldır değişmeyen aynı ustalık anlayışıyla.</p>
+                        <p>Çünkü unutulmaz bir lezzet, bekleyerek değil; <span class="highlight">doğru zamanda hazırlanarak</span> ortaya çıkar.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SAHADAN -->
+        <section id="sahadan" class="reveal">
+            <div class="eyebrow">Organizasyonlardan</div>
+            <h2 class="section-title">Sahadan</h2>
+            <div class="gallery-scroll-wrap">
+                <div class="gallery-track" id="galleryTrack">
+
+                    <div class="gallery-card">
+                        <video autoplay loop muted playsinline preload="metadata">
+                            <source src="https://res.cloudinary.com/nag7yy7o/video/upload/v1783375958/gs_25.%C5%9Famp_vlotf8.mp4" type="video/mp4">
+                        </video>
+                        <div class="gallery-card-label">
+                            <div class="gallery-card-tag">Kutlama</div>
+                            <div class="gallery-card-title">GS 25. Şampiyonluk<br>Kutlaması · Kalamış</div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card">
+                        <video autoplay loop muted playsinline preload="metadata">
+                            <source src="https://res.cloudinary.com/nag7yy7o/video/upload/v1783376021/y%C4%B1lmaz_mor_kanzn3.mp4" type="video/mp4">
+                        </video>
+                        <div class="gallery-card-label">
+                            <div class="gallery-card-tag">VIP</div>
+                            <div class="gallery-card-title">Yılmaz Morgül'e<br>Özel Döner</div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card">
+                        <video autoplay loop muted playsinline preload="metadata">
+                            <source src="https://res.cloudinary.com/nag7yy7o/video/upload/v1783376182/bah%C3%A7e_par_gi4rng.mp4" type="video/mp4">
+                        </video>
+                        <div class="gallery-card-label">
+                            <div class="gallery-card-tag">Bahçe Partisi</div>
+                            <div class="gallery-card-title">Açık Hava<br>Bahçe Partisi</div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card">
+                        <video autoplay loop muted playsinline preload="metadata">
+                            <source src="https://res.cloudinary.com/nag7yy7o/video/upload/v1783376245/ni%C5%9Fant_nilzxm.mp4" type="video/mp4">
+                        </video>
+                        <div class="gallery-card-label">
+                            <div class="gallery-card-tag">Kurumsal</div>
+                            <div class="gallery-card-title">Nişantaşı<br>Kurumsal Etkinlik</div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card">
+                        <video autoplay loop muted playsinline preload="metadata">
+                            <source src="https://res.cloudinary.com/nag7yy7o/video/upload/v1783376285/bah%C3%A7e_glnjmk.mp4" type="video/mp4">
+                        </video>
+                        <div class="gallery-card-label">
+                            <div class="gallery-card-tag">Aile Buluşması</div>
+                            <div class="gallery-card-title">Özel Aile<br>Buluşması</div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card">
+                        <video autoplay loop muted playsinline preload="metadata">
+                            <source src="https://res.cloudinary.com/nag7yy7o/video/upload/v1783376352/WhatsApp_Video_2026-07-06_at_00.56.40_1_jhjoco.mp4" type="video/mp4">
+                        </video>
+                        <div class="gallery-card-label">
+                            <div class="gallery-card-tag">Özel Organizasyon</div>
+                            <div class="gallery-card-title">Özel<br>Organizasyon</div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="gallery-nav">
+                    <button class="gallery-nav-btn" id="galleryPrev" aria-label="Önceki">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"/>
+                        </svg>
+                    </button>
+                    <button class="gallery-nav-btn" id="galleryNext" aria-label="Sonraki">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 6 15 12 9 18"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- İLETİŞİM -->
+        <section id="iletisim" class="reveal">
+            <div class="eyebrow">Bize Ulaşın</div>
+            <h2 class="section-title">İletişim</h2>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-icon"><svg><use href="#icon-phone"/></svg></span>
+                        <span>+90 555 123 45 67</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon"><svg><use href="#icon-mail"/></svg></span>
+                        <span>info@donerie.com</span>
+                    </div>
+                    <p class="contact-note">Hemen arayın veya formu doldurun, size özel teklifi hazırlayalım. Talebiniz genellikle aynı iş günü içinde yanıtlanır.</p>
+                </div>
+                <div class="quote-form" id="teklif">
+                    <h3>Hızlı Teklif Formu</h3>
+                    <p class="quote-form-sub">Formu doldurun, ekibimiz sizi arasın.</p>
+                    <form id="teklifForm" name="contact-form" data-netlify="true" method="POST" novalidate>
+                        <input type="hidden" name="form-name" value="contact-form" />
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="ad">Ad Soyad *</label>
+                                <input type="text" id="ad" name="ad" placeholder="Adınız ve soyadınız" required>
+                                <div class="field-error">Lütfen adınızı girin.</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="telefon">Telefon *</label>
+                                <input type="tel" id="telefon" name="telefon" placeholder="05XX XXX XX XX" required>
+                                <div class="field-error">Lütfen geçerli bir telefon girin.</div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">E-posta</label>
+                                <input type="email" id="email" name="email" placeholder="ornek@mail.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="etkinlik">Etkinlik Türü</label>
+                                <select id="etkinlik" name="etkinlik_turu">
+                                    <option value="">Seçiniz</option>
+                                    <option>Düğün</option>
+                                    <option>Doğum Günü</option>
+                                    <option>Kurumsal Etkinlik</option>
+                                    <option>Açılış & Bahçe Partisi</option>
+                                    <option>Aile Buluşması</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="kisi">Misafir Sayısı *</label>
+                            <input type="number" id="kisi" name="misafir_sayisi" placeholder="En az 50" min="50" required>
+                            <div class="field-error">Lütfen en az 50 girin.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="mesaj">Notlarınız</label>
+                            <textarea id="mesaj" name="mesaj" rows="3" placeholder="Eklemek istedikleriniz..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn--solid btn--full" id="submitBtn">Teklif İste</button>
+                        <div id="formMesaj" class="form-message">
+                            <svg><use href="#icon-check"/></svg>
+                            <span>Talebiniz başarıyla iletildi! En kısa sürede dönüş yapacağız.</span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <span class="footer-brand-text">Dönerie</span>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="#hakkimizda">Hakkımızda</a></li>
+                    <li><a href="#hizmetler">Hizmetler</a></li>
+                    <li><a href="#iletisim">İletişim</a></li>
+                </ul>
+                <p>© 2025 Dönerie. Tüm hakları saklıdır.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Navbar scroll efekti
+        try {
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                navbar.classList.toggle('scrolled', window.scrollY > 60);
+            }, { passive: true });
+        } catch(e) {}
+
+        // Video otomatik oynatma garantisi + görünürlükte duraklat
+        try {
+            const heroVideo = document.getElementById('heroVideo');
+            if (heroVideo) {
+                heroVideo.play().catch(() => {
+                    heroVideo.muted = true;
+                    heroVideo.play().catch(() => {});
+                });
+                if ('IntersectionObserver' in window) {
+                    new IntersectionObserver((entries) => {
+                        entries.forEach(en => {
+                            if (en.isIntersecting) { heroVideo.play().catch(() => {}); }
+                            else { heroVideo.pause(); }
+                        });
+                    }, { threshold: 0.1 }).observe(heroVideo);
+                }
+            }
+        } catch(e) {}
+
+        // Mobil menü
+        try {
+            const navbar = document.getElementById('navbar');
+            const navToggle = document.getElementById('navToggle');
+            const navToggleIcon = document.getElementById('navToggleIcon');
+            const navLinksList = document.querySelectorAll('#navLinks a');
+            function closeMenu() {
+                navbar.classList.remove('open');
+                navToggle.setAttribute('aria-expanded', 'false');
+                navToggleIcon.innerHTML = '<use href="#icon-menu"/>';
+            }
+            function openMenu() {
+                navbar.classList.add('open');
+                navToggle.setAttribute('aria-expanded', 'true');
+                navToggleIcon.innerHTML = '<use href="#icon-close"/>';
+            }
+            if (navToggle) {
+                navToggle.addEventListener('click', () => navbar.classList.contains('open') ? closeMenu() : openMenu());
+                navLinksList.forEach(a => a.addEventListener('click', closeMenu));
+                document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+            }
+        } catch(e) {}
+
+        // Scroll reveal
+        try {
+            const els = document.querySelectorAll('.reveal, .stagger');
+            if ('IntersectionObserver' in window && els.length) {
+                const obs = new IntersectionObserver((entries) => {
+                    entries.forEach(e => {
+                        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+                    });
+                }, { threshold: 0.12, rootMargin: "0px 0px -50px 0px" });
+                els.forEach(el => obs.observe(el));
+                setTimeout(() => document.querySelectorAll('.reveal:not(.visible), .stagger:not(.visible)').forEach(el => el.classList.add('visible')), 4000);
+            } else {
+                els.forEach(el => el.classList.add('visible'));
+            }
+        } catch(e) {
+            document.querySelectorAll('.reveal, .stagger').forEach(el => el.classList.add('visible'));
+        }
+
+        // Form
+        try {
+            const form = document.getElementById('teklifForm');
+            const mesajDiv = document.getElementById('formMesaj');
+            const submitBtn = document.getElementById('submitBtn');
+            function setError(id, hasError) {
+                document.getElementById(id).closest('.form-group').classList.toggle('has-error', hasError);
+            }
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const ad = document.getElementById('ad').value.trim();
+                    const tel = document.getElementById('telefon').value.trim();
+                    const kisi = document.getElementById('kisi').value;
+                    const adOk = ad.length > 1;
+                    const telOk = tel.replace(/\D/g,'').length >= 10;
+                    const kisiOk = kisi && Number(kisi) >= 50;
+                    setError('ad', !adOk); setError('telefon', !telOk); setError('kisi', !kisiOk);
+                    if (!adOk || !telOk || !kisiOk) return;
+                    
+                    submitBtn.classList.add('btn--loading');
+                    submitBtn.textContent = 'Gönderiliyor...';
+
+                    const formData = new FormData(form);
+                    fetch("/", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                        body: new URLSearchParams(formData).toString(),
+                    })
+                    .then(() => {
+                        submitBtn.classList.remove('btn--loading');
+                        submitBtn.textContent = 'Teklif İste';
+                        mesajDiv.classList.add('show');
+                        form.reset();
+                        mesajDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        setTimeout(() => mesajDiv.classList.remove('show'), 6000);
+                    })
+                    .catch(() => {
+                        submitBtn.classList.remove('btn--loading');
+                        submitBtn.textContent = 'Teklif İste';
+                        alert("Gönderim sırasında bir hata oluştu. Lütfen tekrar deneyin.");
+                    });
+                });
+            }
+        } catch(e) {}
+
+        // Galeri — ok butonları + sürükleme
+        try {
+            const track = document.getElementById('galleryTrack');
+            const prevBtn = document.getElementById('galleryPrev');
+            const nextBtn = document.getElementById('galleryNext');
+            const cardWidth = () => track.querySelector('.gallery-card').offsetWidth + 18;
+
+            if (prevBtn && nextBtn && track) {
+                nextBtn.addEventListener('click', () => {
+                    track.scrollBy({ left: cardWidth(), behavior: 'smooth' });
+                });
+                prevBtn.addEventListener('click', () => {
+                    track.scrollBy({ left: -cardWidth(), behavior: 'smooth' });
+                });
+
+                // Sürükleme
+                let isDragging = false, startX = 0, scrollLeft = 0;
+                track.addEventListener('mousedown', e => {
+                    isDragging = true;
+                    startX = e.pageX - track.offsetLeft;
+                    scrollLeft = track.scrollLeft;
+                    track.style.scrollSnapType = 'none';
+                });
+                track.addEventListener('mousemove', e => {
+                    if (!isDragging) return;
+                    e.preventDefault();
+                    const x = e.pageX - track.offsetLeft;
+                    track.scrollLeft = scrollLeft - (x - startX) * 1.2;
+                });
+                ['mouseup','mouseleave'].forEach(evt => {
+                    track.addEventListener(evt, () => {
+                        isDragging = false;
+                        track.style.scrollSnapType = 'x mandatory';
+                    });
+                });
+
+                // Galeri videolarını görünürlükte oynat, dışarıda duraklat
+                if ('IntersectionObserver' in window) {
+                    const videoObs = new IntersectionObserver((entries) => {
+                        entries.forEach(en => {
+                            const vid = en.target;
+                            if (en.isIntersecting) { vid.play().catch(() => {}); }
+                            else { vid.pause(); }
+                        });
+                    }, { threshold: 0.3 });
+                    track.querySelectorAll('video').forEach(v => videoObs.observe(v));
+                }
+            }
+        } catch(e) {}
+
+        // Yumuşak kaydırma
+        try {
+            document.querySelectorAll('a[href^="#"]').forEach(a => {
+                a.addEventListener('click', function(e) {
+                    const t = this.getAttribute('href');
+                    if (t.length < 2) return;
+                    const el = document.querySelector(t);
+                    if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+                });
+            });
+        } catch(e) {}
+    </script>
+</body>
+</html>
